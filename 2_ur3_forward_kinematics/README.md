@@ -13,7 +13,9 @@ Modified Denavit-Hartenberg parameters from the task sheet.
 
 `fk.py` multiplies the six link transforms. `forward(q)` returns the 4x4 pose of frame 6.
 
-The pose in `frames/fk.png` and `results/forward.txt` is `forward([0.4, -1.0, 1.1, -1.3, 1.2, 0.5])`.
+The pose in `frames/fk.png` / `frames/fk.gif` and `results/forward.txt` is `forward([0.4, -1.0, 1.1, -1.3, 1.2, 0.5])`.
+
+![FK motion](frames/fk.gif)
 
 ## Model
 
@@ -23,6 +25,7 @@ The pose in `frames/fk.png` and `results/forward.txt` is `forward([0.4, -1.0, 1.
 
 ```bash
 python3 -c "from fk import forward; print(forward([0.4, -1.0, 1.1, -1.3, 1.2, 0.5]))"
+python3 animate.py   # needs MuJoCo + imageio → frames/fk.gif
 ```
 
-NumPy is required. `build_scene.py` rewrites the OBJ meshes and `scene.xml` from `model/meshes.bin`.
+NumPy is required. `build_scene.py` rewrites the OBJ meshes and `scene.xml` from `model/meshes.bin`. `animate.py` moves the arm from home to the goal joints while the RGB axes follow frame 6.

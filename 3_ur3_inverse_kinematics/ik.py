@@ -31,9 +31,10 @@ def jacobian(q, target, eps=1e-6):
     return J
 
 
-def solve(q0, target, damping=0.05, max_step=0.2, iterations=60):
+def solve(q0, target, damping=0.05, max_step=0.2, iterations=60, return_history=False):
     q = np.asarray(q0, dtype=float).reshape(6).copy()
     target = np.asarray(target, dtype=float)
+    hist = [q.copy()]
     for _ in range(iterations):
         e = residual(q, target)
         if np.linalg.norm(e[:3]) < 1e-4 and np.linalg.norm(e[3:]) < 1e-3:
@@ -45,4 +46,8 @@ def solve(q0, target, damping=0.05, max_step=0.2, iterations=60):
         if n > max_step:
             dq *= max_step / n
         q = q + dq
-    return q, residual(q, target)
+        hist.append(q.copy())
+    err = residual(q, target)
+    if return_history:
+        return q, err, hist
+    return q, err
